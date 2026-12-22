@@ -1,5 +1,5 @@
-const CACHE='bloom-luxury-v3';
-const FILES=['./','index.html','app.js','app.js?v=3','cover.jpg','manifest.json','icon-192.png','icon-512.png','couple.jpg','diary.jpg','goals.jpg','nails.jpg','car.jpg','beauty.jpg','flowers.jpg','home.jpg','wellness.jpg'];
+const CACHE='bloom-luxury-v4';
+const FILES=['./','index.html','app.js','app.js?v=4','cover.jpg','manifest.json','icon-192.png','icon-512.png','couple.jpg','diary.jpg','goals.jpg','nails.jpg','car.jpg','beauty.jpg','flowers.jpg','home.jpg','wellness.jpg','luxury.css?v=4','agenda.svg','work.svg','finance.svg','study.svg','butterfly.svg','ornament.svg'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('bloom-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||!e.request.url.startsWith(self.registration.scope))return;e.respondWith((async()=>{const c=await caches.open(CACHE);try{const r=await fetch(e.request,{cache:'no-cache'});if(r.ok)await c.put(e.request,r.clone());return r}catch(err){return await c.match(e.request)|| (e.request.mode==='navigate'?await c.match('index.html'):undefined)||Response.error()}})())});
